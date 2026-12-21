@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masuk | FlipPlay</title>
+  <title>Sign in | FlipPlay</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="output.css" rel="stylesheet">
   <script src="api-client.js" defer></script>
@@ -13,24 +13,24 @@
   </style>
 </head>
 <body class="bg-background font-[Poppins] text-dark">
-  <header class="bg-primary text-white p-4 shadow"><nav class="max-w-6xl mx-auto flex justify-between items-center"><a href="index.html" class="text-xl font-bold">FlipPlay</a><a href="catalog.html">Kembali ke katalog</a></nav></header>
+  <header class="bg-primary text-white p-4 shadow"><nav class="max-w-6xl mx-auto flex justify-between items-center"><a href="index.html" class="text-xl font-bold">FlipPlay</a><a href="catalog.html">Back to catalog</a></nav></header>
   <main class="auth-wrap">
     <section class="auth-card" aria-labelledby="pageTitle">
-      <p class="text-primary font-bold tracking-widest">AKUN FLIPPLAY</p>
-      <h1 id="pageTitle" class="text-3xl font-bold text-primary mt-2">Selamat datang</h1>
-      <p class="text-gray-600 mt-2">Masuk untuk melanjutkan. Akun baru otomatis mendapat role user.</p>
-      <div class="auth-tabs" role="group" aria-label="Pilih form">
-        <button type="button" id="loginTab" aria-pressed="true">Masuk</button>
-        <button type="button" id="registerTab" aria-pressed="false">Daftar</button>
+      <p class="text-primary font-bold tracking-widest">FLIPPLAY ACCOUNT</p>
+      <h1 id="pageTitle" class="text-3xl font-bold text-primary mt-2">Welcome</h1>
+      <p class="text-gray-600 mt-2">Sign in to continue. New accounts are automatically assigned the user role.</p>
+      <div class="auth-tabs" role="group" aria-label="Choose a form">
+        <button type="button" id="loginTab" aria-pressed="true">Sign in</button>
+        <button type="button" id="registerTab" aria-pressed="false">Register</button>
       </div>
       <form id="authForm">
-        <div id="nameField" hidden><label for="name">Nama</label><input class="auth-field" id="name" name="name" autocomplete="name" maxlength="255"></div>
+        <div id="nameField" hidden><label for="name">Name</label><input class="auth-field" id="name" name="name" autocomplete="name" maxlength="255"></div>
         <label for="email">Email</label><input class="auth-field" id="email" name="email" type="email" autocomplete="email" required>
         <label for="password">Password</label><input class="auth-field" id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
         <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-        <button id="authSubmit" class="auth-submit" type="submit">Masuk</button>
+        <button id="authSubmit" class="auth-submit" type="submit">Sign in</button>
       </form>
-      <p class="text-gray-500 text-sm mt-5">Demo creator: <code>creator@flipplay.test</code> / <code>password</code><br>Demo admin: <code>admin@flipplay.test</code> / <code>password</code></p>
+      <p class="text-gray-500 text-sm mt-5">Creator demo: <code>creator@flipplay.test</code><br>Admin demo: <code>admin@flipplay.test</code></p>
     </section>
   </main>
   <script src="site-nav.js" defer></script>

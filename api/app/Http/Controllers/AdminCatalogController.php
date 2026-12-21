@@ -35,7 +35,7 @@ class AdminCatalogController extends Controller
         }
 
         return response()->json([
-            'message' => 'Seluruh katalog berhasil dihapus.',
+            'message' => 'The entire catalog was deleted.',
             'deleted_count' => $deletedCount,
             'deleted_files' => count($filePaths),
         ]);

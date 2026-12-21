@@ -23,7 +23,7 @@ async function loadLatestMedia() {
 
     const latest = allItems.sort((first, second) => Number(second.id) - Number(first.id)).slice(0, 4);
     if (!latest.length) {
-      homeMediaState.textContent = "Belum ada konten. Creator dapat menambahkannya lewat Creator Studio.";
+      homeMediaState.textContent = "No titles yet. A creator can add them in Creator Studio.";
       return;
     }
     homeMediaState.textContent = "";
@@ -35,7 +35,7 @@ async function loadLatestMedia() {
       </a>`;
     }).join("");
   } catch (error) {
-    homeMediaState.textContent = `Katalog belum tersedia: ${error.message}`;
+    homeMediaState.textContent = `Catalog belum tersedia: ${error.message}`;
   }
 }
 

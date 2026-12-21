@@ -17,7 +17,7 @@ const sessionNav = document.querySelector("#sessionNav");
 if (sessionNav && window.FlipPlay) {
   window.FlipPlay.currentUser().then((user) => {
     if (!user) {
-      sessionNav.innerHTML = '<a href="auth.html">Masuk / Daftar</a>';
+      sessionNav.innerHTML = '<a href="auth.html">Sign in / Register</a>';
       return;
     }
     if (user.role === "creator") {
@@ -38,7 +38,7 @@ if (sessionNav && window.FlipPlay) {
     const logout = document.createElement("button");
     logout.type = "button";
     logout.id = "logoutButton";
-    logout.textContent = "Keluar";
+    logout.textContent = "Log out";
     sessionNav.replaceChildren(...Array.from(sessionNav.children).filter((child) => child.tagName === "A" && (child.href.endsWith("creator.html") || child.href.endsWith("admin.html"))), name, logout);
     logout.addEventListener("click", async () => {
       const button = logout;

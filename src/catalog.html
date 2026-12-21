@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FlipPlay | Katalog</title>
+  <title>FlipPlay | Catalog</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="output.css" rel="stylesheet">
   <script src="api-client.js" defer></script>
@@ -53,10 +53,10 @@
         <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="navMenu">☰ Menu</button>
         <div id="navMenu" class="nav-menu">
           <a href="index.html" class="hover:text-pink-200">Home</a>
-          <a href="vibe.html" class="hover:text-pink-200">Anime List</a>
-          <a href="catalog.html" class="hover:text-pink-200" aria-current="page">Katalog</a>
+          <a href="vibe.html" class="hover:text-pink-200">Anime list</a>
+          <a href="catalog.html" class="hover:text-pink-200" aria-current="page">Catalog</a>
           <a href="index.html#contact" class="hover:text-pink-200">Contact</a>
-          <span id="sessionNav" class="session-nav"><a href="auth.html">Masuk / Daftar</a></span>
+          <span id="sessionNav" class="session-nav"><a href="auth.html">Sign in / Register</a></span>
         </div>
       </div>
     </nav>
@@ -64,38 +64,38 @@
 
   <main class="max-w-6xl mx-auto p-8 md:p-16">
     <section>
-      <h1 class="text-3xl md:text-4xl font-bold text-primary">Katalog FlipPlay</h1>
-      <p class="text-gray-600 mt-3">Data katalog dimuat dari API FlipPlay. Masuk sebagai creator untuk menambahkan media di Creator Studio.</p>
+      <h1 class="text-3xl md:text-4xl font-bold text-primary">FlipPlay Catalog</h1>
+      <p class="text-gray-600 mt-3">Browse titles from the FlipPlay API. Sign in as a creator to add media in Creator Studio.</p>
       <p id="catalogError" class="text-red-700 text-sm mt-3" role="alert"></p>
     </section>
 
     <section class="mt-8" aria-label="Pencarian dan koleksi">
-      <label for="searchInput" class="font-medium">Cari judul</label>
+      <label for="searchInput" class="font-medium">Search titles</label>
       <div class="mt-2">
-        <input id="searchInput" type="search" class="search-input" placeholder="Ketik judul media" autocomplete="off">
+        <input id="searchInput" type="search" class="search-input" placeholder="Enter a title" autocomplete="off">
       </div>
-      <label for="typeFilter" class="font-medium block mt-4">Kategori</label>
-      <select id="typeFilter" class="search-input mt-2" aria-label="Filter kategori">
-        <option value="">Semua kategori</option>
+      <label for="typeFilter" class="font-medium block mt-4">Category</label>
+      <select id="typeFilter" class="search-input mt-2" aria-label="Filter by category">
+        <option value="">All categories</option>
         <option value="anime">Anime</option>
         <option value="drama">Drama</option>
         <option value="manga">Manga</option>
         <option value="light_novel">Light Novel</option>
       </select>
       <div class="tab-list" role="group" aria-label="Tampilan">
-        <button type="button" class="tab-btn" data-view="all" aria-pressed="true">Semua media</button>
-        <button type="button" class="tab-btn" data-view="collection" aria-pressed="false">Koleksi saya</button>
+        <button type="button" class="tab-btn" data-view="all" aria-pressed="true">All media</button>
+        <button type="button" class="tab-btn" data-view="collection" aria-pressed="false">My collection</button>
       </div>
     </section>
 
     <p id="resultInfo" class="text-gray-600 text-sm mt-6" role="status" aria-live="polite"></p>
     <div id="stateBox"></div>
-    <section id="mediaGrid" class="media-grid" aria-label="Daftar media"></section>
+    <section id="mediaGrid" class="media-grid" aria-label="Media list"></section>
   </main>
 
   <footer class="bg-dark text-white text-center p-8">
     <h2 class="font-bold text-lg">FlipPlay</h2>
-    <p class="text-gray-400 text-sm mt-2">Katalog lokal dari backend PHP.</p>
+    <p class="text-gray-400 text-sm mt-2">Catalog powered by the FlipPlay API.</p>
   </footer>
 </body>
 </html>

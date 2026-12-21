@@ -21,8 +21,8 @@ class AddToCollectionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'media_id.required' => 'media_id wajib diisi',
-            'media_id.exists'   => 'Media dengan ID tersebut tidak ditemukan',
+            'media_id.required' => 'media_id is required',
+            'media_id.exists'   => 'No title was found with that ID',
         ];
     }
 }

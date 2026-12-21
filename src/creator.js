@@ -21,8 +21,8 @@ function clearForm() {
   mediaForm.reset();
   document.querySelector("#rating").value = "0";
   document.querySelector("#units").value = "0";
-  document.querySelector("#formTitle").textContent = "Tambah konten";
-  saveButton.textContent = "Simpan konten";
+  document.querySelector("#formTitle").textContent = "Add a title";
+  saveButton.textContent = "Save title";
   cancelEdit.hidden = true;
   formMessage.textContent = "";
   formMessage.classList.remove("error");
@@ -35,18 +35,18 @@ function escapeHTML(value) {
 }
 
 async function loadMedia() {
-  listMessage.textContent = "Memuat konten...";
+  listMessage.textContent = "Loading titles...";
   listMessage.classList.remove("error");
   mediaList.innerHTML = "";
   try {
     const response = await window.FlipPlay.request("/creator/media");
     const items = response.data || [];
-    listMessage.textContent = items.length ? `${items.length} konten milik Anda.` : "Belum ada konten. Tambahkan konten pertama Anda.";
+    listMessage.textContent = items.length ? `${items.length} titles in your collection.` : "No titles yet. Add your first title.";
     mediaList.innerHTML = items.map((item) => `
       <article class="studio-item" data-id="${item.id}">
-        <img src="${escapeHTML(item.file_url || "img/welcome.jpg")}" alt="Sampul ${escapeHTML(item.title)}" loading="lazy">
+        <img src="${escapeHTML(item.file_url || "img/welcome.jpg")}" alt="Cover for ${escapeHTML(item.title)}" loading="lazy">
         <div class="studio-item-copy"><h3 class="font-semibold">${escapeHTML(item.title)}</h3><p class="text-gray-600 text-sm">${escapeHTML(item.type)} · ${item.year} · ★ ${Number(item.rating || 0).toFixed(1)}</p><p class="text-gray-500 text-sm">${escapeHTML((item.genres || []).join(", "))}</p></div>
-        <div class="studio-actions"><button class="studio-button secondary" type="button" data-edit="${item.id}">Edit</button><button class="studio-button danger" type="button" data-delete="${item.id}">Hapus</button></div>
+        <div class="studio-actions"><button class="studio-button secondary" type="button" data-edit="${item.id}">Edit</button><button class="studio-button danger" type="button" data-delete="${item.id}">Delete</button></div>
       </article>`).join("");
   } catch (error) {
     showError(listMessage, error.message);
@@ -56,16 +56,16 @@ async function loadMedia() {
 async function startStudio() {
   const user = await window.FlipPlay.currentUser();
   if (!user) {
-    accessMessage.textContent = "Silakan masuk untuk membuka Creator Studio.";
+    accessMessage.textContent = "Please sign in to open Creator Studio.";
     window.setTimeout(() => { window.location.href = "auth.html"; }, 900);
     return;
   }
   studioIdentity.textContent = user.name;
   if (user.role !== "creator") {
-    accessMessage.textContent = "Akun Anda memiliki role user. Creator Studio hanya tersedia untuk creator.";
+    accessMessage.textContent = "Your account has the user role. Creator Studio is only available to creators.";
     return;
   }
-  accessMessage.textContent = "Akses creator aktif.";
+  accessMessage.textContent = "Creator access active.";
   studioContent.hidden = false;
   await loadMedia();
 }
@@ -73,7 +73,7 @@ async function startStudio() {
 mediaForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   saveButton.disabled = true;
-  formMessage.textContent = editingId ? "Memperbarui konten..." : "Mengirim konten...";
+  formMessage.textContent = editingId ? "Updating title..." : "Submitting title...";
   formMessage.classList.remove("error");
   const data = new FormData(mediaForm);
   const genreList = document.querySelector("#genres").value.split(",").map((genre) => genre.trim()).filter(Boolean);
@@ -90,7 +90,7 @@ mediaForm.addEventListener("submit", async (event) => {
       method: "POST",
       body: data,
     });
-    formMessage.textContent = editingId ? "Konten berhasil diperbarui." : "Konten berhasil ditambahkan.";
+    formMessage.textContent = editingId ? "Title updated successfully." : "Title added successfully.";
     clearForm();
     await loadMedia();
     window.dispatchEvent(new CustomEvent("flipplay:media-updated", { detail: response }));
@@ -115,15 +115,15 @@ mediaList.addEventListener("click", async (event) => {
       document.querySelector("#genres").value = (item.genres || []).join(", ");
       document.querySelector("#rating").value = item.rating ?? 0;
       document.querySelector("#units").value = item.units ?? 0;
-      document.querySelector("#formTitle").textContent = "Edit konten";
-      saveButton.textContent = "Simpan perubahan";
+      document.querySelector("#formTitle").textContent = "Edit title";
+      saveButton.textContent = "Save changes";
       cancelEdit.hidden = false;
       document.querySelector("#formTitle").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
       showError(formMessage, error.message);
     }
   }
-  if (deleteButton && window.confirm("Hapus konten ini?")) {
+  if (deleteButton && window.confirm("Delete this title?")) {
     deleteButton.disabled = true;
     try {
       await window.FlipPlay.request(`/creator/media/${deleteButton.dataset.delete}`, { method: "DELETE" });

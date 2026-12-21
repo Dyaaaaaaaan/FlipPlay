@@ -34,14 +34,14 @@ class StoreMediaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required'  => 'Judul media wajib diisi',
-            'title.unique'    => 'Judul media sudah terdaftar',
-            'type.required'   => 'Tipe media wajib diisi',
-            'type.in'         => 'Tipe harus salah satu dari: anime, drama, manga, light_novel',
-            'year.required'   => 'Tahun rilis wajib diisi',
-            'genres.required' => 'Genre wajib diisi minimal satu',
-            'rating.max'      => 'Rating maksimal 10',
-            'rating.min'      => 'Rating tidak boleh kurang dari 0',
+            'title.required'  => 'A title is required',
+            'title.unique'    => 'This title is already registered',
+            'type.required'   => 'A media type is required',
+            'type.in'         => 'Type must be one of: anime, drama, manga, light_novel',
+            'year.required'   => 'Release year is required',
+            'genres.required' => 'Enter at least one genre',
+            'rating.max'      => 'Rating must not exceed 10',
+            'rating.min'      => 'Rating cannot be below 0',
         ];
     }
 }

@@ -15,7 +15,7 @@ function setMode(nextMode) {
   document.querySelector("#name").required = registering;
   loginTab.setAttribute("aria-pressed", String(!registering));
   registerTab.setAttribute("aria-pressed", String(registering));
-  authSubmit.textContent = registering ? "Buat akun" : "Masuk";
+  authSubmit.textContent = registering ? "Create account" : "Sign in";
   document.querySelector("#password").autocomplete = registering ? "new-password" : "current-password";
   authMessage.textContent = "";
   authMessage.classList.remove("error");
@@ -40,7 +40,7 @@ authForm.addEventListener("submit", async (event) => {
         auth: false,
         body: { name: document.querySelector("#name").value.trim(), ...credentials },
       });
-      authMessage.textContent = "Akun berhasil dibuat. Menyiapkan sesi...";
+      authMessage.textContent = "Account created. Preparing your session...";
     }
     const result = await window.FlipPlay.request("/auth/login", { method: "POST", auth: false, body: credentials });
     window.FlipPlay.saveSession(result);

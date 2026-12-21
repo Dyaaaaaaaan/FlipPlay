@@ -22,7 +22,7 @@ if (contactForm) {
     const message = messageInput.value.trim();
 
     if (name === "" || email === "" || message === "") {
-      showFormMessage("Semua kolom wajib diisi.", "red");
+      showFormMessage("All fields are required.", "red");
       return;
     }
 

@@ -33,19 +33,19 @@ class UserController extends Controller
     public function addToCollection(AddToCollectionRequest $request, User $user): JsonResponse
     {
         if ($request->user('api')->id !== $user->id) {
-            return response()->json(['message' => 'Tidak boleh mengubah koleksi pengguna lain'], 403);
+            return response()->json(['message' => 'You cannot change another user collection'], 403);
         }
 
         $mediaId = $request->validated()['media_id'];
 
         if ($user->media()->where('media_id', $mediaId)->exists()) {
-            return response()->json(['message' => 'Media sudah ada di koleksi'], 409);
+            return response()->json(['message' => 'Title is already in the collection'], 409);
         }
 
         $user->media()->attach($mediaId, ['status' => 'want']);
 
         return response()->json([
-            'message' => 'Media berhasil ditambahkan ke koleksi',
+            'message' => 'Title added to collection',
             'data'    => new MediaResource(Media::find($mediaId)),
         ], 201);
     }
@@ -54,7 +54,7 @@ class UserController extends Controller
     public function updateCollectionStatus(\Illuminate\Http\Request $request, User $user, Media $media): JsonResponse
     {
         if ($request->user('api')->id !== $user->id) {
-            return response()->json(['message' => 'Tidak boleh mengubah koleksi pengguna lain'], 403);
+            return response()->json(['message' => 'You cannot change another user collection'], 403);
         }
 
         $data = $request->validate([
@@ -62,27 +62,27 @@ class UserController extends Controller
         ]);
 
         if (! $user->media()->where('media_id', $media->id)->exists()) {
-            return response()->json(['message' => 'Media tidak ada di koleksi pengguna'], 404);
+            return response()->json(['message' => 'Title is not in this user collection'], 404);
         }
 
         $user->media()->updateExistingPivot($media->id, ['status' => $data['status']]);
 
-        return response()->json(['message' => 'Status koleksi berhasil diperbarui']);
+        return response()->json(['message' => 'Collection status updated']);
     }
 
     /** DELETE /api/users/{user}/collection/{media} */
     public function removeFromCollection(User $user, Media $media): JsonResponse
     {
         if (auth('api')->id() !== $user->id) {
-            return response()->json(['message' => 'Tidak boleh mengubah koleksi pengguna lain'], 403);
+            return response()->json(['message' => 'You cannot change another user collection'], 403);
         }
 
         if (! $user->media()->where('media_id', $media->id)->exists()) {
-            return response()->json(['message' => 'Media tidak ada di koleksi pengguna'], 404);
+            return response()->json(['message' => 'Title is not in this user collection'], 404);
         }
 
         $user->media()->detach($media->id);
 
-        return response()->json(['message' => 'Media berhasil dihapus dari koleksi']);
+        return response()->json(['message' => 'Title removed from collection']);
     }
 }

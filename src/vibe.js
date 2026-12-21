@@ -20,7 +20,7 @@ const QUERY = `
 
 
 const AURAS = {
-  all: { label: "Semua", test: () => true },
+  all: { label: "All", test: () => true },
   energy: {
     label: "High Energy",
     test: (anime) => hasGenre(anime, ["Action", "Adventure", "Sports"]),
@@ -89,7 +89,7 @@ function createCard(anime) {
   
   const score = anime.averageScore
     ? `★ ${(anime.averageScore / 10).toFixed(1)}`
-    : "Belum ada skor";
+    : "No score yet";
   const episodes = anime.episodes ? `${anime.episodes} eps` : "Eps ?";
 
   return `
@@ -120,7 +120,7 @@ function renderGrid() {
 
   stateBox.innerHTML =
     visible.length === 0
-      ? `<div class="state-box">Tidak ada anime yang cocok. Coba kata kunci lain atau pilih Aura "Semua".</div>`
+      ? `<div class="state-box">No matching anime found. Try another search term atau pilih Aura "All".</div>`
       : "";
 }
 
@@ -168,13 +168,13 @@ async function loadAnime() {
     allAnime = result.data.Page.media;
 
     if (!Array.isArray(allAnime) || allAnime.length === 0) {
-      throw new Error("Data anime kosong.");
+      throw new Error("No anime data returned.");
     }
 
     searchInput.disabled = false;
     renderGrid();
   } catch (error) {
-    console.error("Gagal mengambil data anime:", error);
+    console.error("Failed to load anime data:", error);
     showError(error.message);
   }
 }

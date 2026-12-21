@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,17 +13,17 @@
   </style>
 </head>
 <body class="bg-background font-[Poppins] text-dark">
-  <header class="bg-primary text-white p-4 shadow"><nav class="max-w-6xl mx-auto flex justify-between items-center"><a href="index.html" class="text-xl font-bold">FlipPlay</a><div class="admin-nav"><a href="catalog.html">Katalog</a><span id="adminIdentity">Memuat sesi...</span><button id="logoutButton" class="px-3 py-2 rounded bg-white text-dark" type="button">Keluar</button></div></nav></header>
+  <header class="bg-primary text-white p-4 shadow"><nav class="max-w-6xl mx-auto flex justify-between items-center"><a href="index.html" class="text-xl font-bold">FlipPlay</a><div class="admin-nav"><a href="catalog.html">Catalog</a><span id="adminIdentity">Loading session...</span><button id="logoutButton" class="px-3 py-2 rounded bg-white text-dark" type="button">Log out</button></div></nav></header>
   <main class="admin-wrap">
     <section class="admin-panel">
       <p class="text-primary font-bold tracking-widest">ADMIN</p>
-      <h1 class="text-3xl font-bold text-primary mt-2">Kelola katalog</h1>
-      <p class="text-gray-600 mt-3">Aksi ini menghapus semua media katalog, data koleksi yang terkait, dan file sampul yang diunggah. Akun pengguna tetap ada.</p>
-      <p id="catalogSummary" class="text-primary font-semibold mt-6">Memuat jumlah konten...</p>
-      <label for="confirmText" class="block mt-7">Untuk mengaktifkan tombol, ketik <strong>HAPUS SEMUA</strong>.</label>
-      <input id="confirmText" class="admin-confirm" autocomplete="off" placeholder="HAPUS SEMUA">
+      <h1 class="text-3xl font-bold text-primary mt-2">Manage catalog</h1>
+      <p class="text-gray-600 mt-3">This action deletes all catalog titles, related collection data, and uploaded cover images. User accounts will remain.</p>
+      <p id="catalogSummary" class="text-primary font-semibold mt-6">Loading catalog count...</p>
+      <label for="confirmText" class="block mt-7">To enable the button, type <strong>DELETE ALL</strong>.</label>
+      <input id="confirmText" class="admin-confirm" autocomplete="off" placeholder="DELETE ALL">
       <p id="adminMessage" class="admin-message" role="status" aria-live="polite"></p>
-      <button id="deleteAllButton" class="admin-button" type="button" disabled>Hapus seluruh katalog</button>
+      <button id="deleteAllButton" class="admin-button" type="button" disabled>Delete seluruh katalog</button>
     </section>
   </main>
 </body>

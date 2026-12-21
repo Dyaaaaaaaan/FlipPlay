@@ -69,7 +69,7 @@ class CreatorMediaController extends Controller
 
         $media->delete();
 
-        return response()->json(['message' => 'Media berhasil dihapus']);
+        return response()->json(['message' => 'Title deleted successfully']);
     }
 
     private function ownedMedia(User $creator, int $mediaId): Media

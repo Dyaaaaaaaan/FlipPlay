@@ -8,16 +8,16 @@ const deleteAllButton = document.querySelector("#deleteAllButton");
 let totalMedia = 0;
 
 function updateDeleteButton() {
-  deleteAllButton.disabled = totalMedia === 0 || confirmText.value.trim() !== "HAPUS SEMUA";
+  deleteAllButton.disabled = totalMedia === 0 || confirmText.value.trim() !== "DELETE ALL";
 }
 
 async function loadSummary() {
-  catalogSummary.textContent = "Memuat jumlah konten...";
+  catalogSummary.textContent = "Loading catalog count...";
   try {
     const result = await window.FlipPlay.request("/admin/catalog");
     const data = result.data;
     totalMedia = data.total_media;
-    catalogSummary.textContent = `Katalog berisi ${data.total_media} konten, ${data.media_with_files} di antaranya memiliki file sampul.`;
+    catalogSummary.textContent = `Catalog contains ${data.total_media} titles, ${data.media_with_files} have cover files.`;
     updateDeleteButton();
   } catch (error) {
     catalogSummary.textContent = error.message;
@@ -33,7 +33,7 @@ async function startAdmin() {
   }
   adminIdentity.textContent = user.name;
   if (user.role !== "admin") {
-    catalogSummary.textContent = "Halaman ini hanya tersedia untuk admin.";
+    catalogSummary.textContent = "This page is available to admins only.";
     deleteAllButton.hidden = true;
     confirmText.hidden = true;
     return;
@@ -43,15 +43,15 @@ async function startAdmin() {
 
 confirmText.addEventListener("input", updateDeleteButton);
 deleteAllButton.addEventListener("click", async () => {
-  if (confirmText.value.trim() !== "HAPUS SEMUA") return;
-  if (!window.confirm("Hapus SEMUA konten katalog, koleksi terkait, dan file sampul? Tindakan ini tidak dapat dibatalkan.")) return;
+  if (confirmText.value.trim() !== "DELETE ALL") return;
+  if (!window.confirm("Delete ALL catalog titles, related collections, and cover images? This action cannot be undone.")) return;
 
   deleteAllButton.disabled = true;
   adminMessage.classList.remove("error");
-  adminMessage.textContent = "Menghapus seluruh katalog...";
+  adminMessage.textContent = "Deleting the entire catalog...";
   try {
     const result = await window.FlipPlay.request("/admin/catalog", { method: "DELETE" });
-    adminMessage.textContent = `${result.message} ${result.deleted_count} konten dan ${result.deleted_files} file sampul dihapus.`;
+    adminMessage.textContent = `${result.message} ${result.deleted_count} titles and ${result.deleted_files} cover images deleted.`;
     confirmText.value = "";
     await loadSummary();
   } catch (error) {

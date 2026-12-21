@@ -8,7 +8,7 @@ const mediaGrid = document.querySelector("#mediaGrid");
 const catalogError = document.querySelector("#catalogError");
 const typeFilter = document.querySelector("#typeFilter");
 const tabButtons = document.querySelectorAll(".tab-btn");
-const collectionStatuses = { want: "Ingin ditonton", watching: "Sedang diikuti", completed: "Selesai" };
+const collectionStatuses = { want: "Want to watch/read", watching: "In progress", completed: "Completed" };
 let currentView = "all";
 let currentType = new URLSearchParams(window.location.search).get("type") || "";
 let debounceTimer = null;
@@ -46,8 +46,8 @@ async function fetchAllMedia(path) {
 
 function renderCards(items) {
   stateBox.innerHTML = "";
-  resultInfo.textContent = `${items.length} media ditemukan.`;
-  if (!items.length) return showState("Tidak ada media yang cocok.");
+  resultInfo.textContent = `${items.length} titles found.`;
+  if (!items.length) return showState("No matching titles found.");
   mediaGrid.innerHTML = items.map((item) => {
     const genres = (item.genres || []).map((genre) => `<span class="genre-chip">${escapeHTML(genre)}</span>`).join("");
     const cover = item.file_url || COVERS[item.type] || "img/welcome.jpg";
@@ -56,9 +56,9 @@ function renderCards(items) {
       <img src="${escapeHTML(cover)}" alt="Sampul ${escapeHTML(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVERS[item.type] || "img/welcome.jpg"}'">
       <div class="media-body"><h2 class="media-title">${escapeHTML(item.title)}</h2>
       <p class="media-meta">${escapeHTML(typeName)} &bull; ${item.year} &bull; ★ ${Number(item.rating || 0).toFixed(1)}</p>
-      <p class="media-meta">${Number(item.units || 0)} episode / chapter</p><div class="genre-list">${genres}</div>
+      <p class="media-meta">${Number(item.units || 0)} episodes / chapters</p><div class="genre-list">${genres}</div>
       ${currentView === "collection" ? `<label class="collection-status-label" for="status-${item.id}">Status</label><select id="status-${item.id}" class="collection-status" data-collection-status="${item.id}" data-previous-status="${item.collection_status || "want"}">${Object.entries(collectionStatuses).map(([value, label]) => `<option value="${value}" ${item.collection_status === value || (!item.collection_status && value === "want") ? "selected" : ""}>${label}</option>`).join("")}</select>` : ""}
-      ${activeUser ? `<button type="button" class="collection-action" data-collection-id="${item.id}" aria-pressed="${collectionIds.has(Number(item.id))}">${collectionIds.has(Number(item.id)) ? "Hapus dari koleksi" : "+ Tambah ke koleksi"}</button>` : '<a class="collection-action inline-block" href="auth.html">Masuk untuk menyimpan</a>'}</div>
+      ${activeUser ? `<button type="button" class="collection-action" data-collection-id="${item.id}" aria-pressed="${collectionIds.has(Number(item.id))}">${collectionIds.has(Number(item.id)) ? "Remove from collection" : "+ Add to collection"}</button>` : '<a class="collection-action inline-block" href="auth.html">Sign in to save</a>'}</div>
     </article>`;
   }).join("");
 }
@@ -70,12 +70,12 @@ async function refresh() {
   activeUser = await window.FlipPlay.currentUser();
   collectionIds = new Set();
   catalogError.textContent = "";
-  showState(isCollection ? "Memuat koleksi..." : "Memuat katalog...");
+  showState(isCollection ? "Loading your collection..." : "Loading catalog...");
   try {
     let path;
     if (isCollection) {
       if (!activeUser) {
-        showState("Masuk untuk melihat koleksi Anda.");
+        showState("Sign in to view your collection.");
         return;
       }
       path = `/users/${activeUser.id}/collection`;
@@ -106,7 +106,7 @@ mediaGrid.addEventListener("click", async (event) => {
   const mediaId = Number(button.dataset.collectionId);
   const isCollected = collectionIds.has(mediaId);
   button.disabled = true;
-  button.textContent = isCollected ? "Menghapus..." : "Menambahkan...";
+  button.textContent = isCollected ? "Removing..." : "Adding...";
   try {
     if (isCollected) {
       await window.FlipPlay.request(`/users/${activeUser.id}/collection/${mediaId}`, { method: "DELETE" });
@@ -117,7 +117,7 @@ mediaGrid.addEventListener("click", async (event) => {
   } catch (error) {
     catalogError.textContent = error.message;
     button.disabled = false;
-    button.textContent = isCollected ? "Hapus dari koleksi" : "+ Tambah ke koleksi";
+    button.textContent = isCollected ? "Remove from collection" : "+ Add to collection";
   }
 });
 
@@ -132,7 +132,7 @@ mediaGrid.addEventListener("change", async (event) => {
       body: { status: select.value },
     });
     select.dataset.previousStatus = select.value;
-    catalogError.textContent = "Status koleksi berhasil diperbarui.";
+    catalogError.textContent = "Collection status updated.";
   } catch (error) {
     select.value = previousStatus;
     catalogError.textContent = error.message;

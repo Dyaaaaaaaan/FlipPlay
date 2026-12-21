@@ -69,7 +69,7 @@ class MediaController extends Controller
         $medium->delete();
 
         return response()->json([
-            'message' => 'Media berhasil dihapus'
+            'message' => 'Title deleted successfully'
         ]);
     }
 }
