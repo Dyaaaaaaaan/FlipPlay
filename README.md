@@ -11,7 +11,7 @@ FlipPlay adalah demo katalog anime, drama, manga, dan light novel. Project ini m
 
 ## Menjalankan secara lokal
 
-Pastikan PHP 8.2 atau lebih baru, Composer, dan Node.js/npm tersedia. API dan frontend dijalankan pada dua terminal terpisah.
+Pastikan PHP 8.2 atau lebih baru dan Composer tersedia. Node.js/npm hanya diperlukan jika ingin membangun ulang CSS. API dan frontend dijalankan pada dua terminal terpisah.
 
 ### 1. Jalankan API
 
@@ -21,10 +21,10 @@ Di PowerShell, dari folder project:
 cd api
 ```
 
-Jika file `api/.env` belum tersedia, salin konfigurasi contoh. Jalankan setup awal berikut satu kali:
+Jalankan setup awal berikut satu kali. Perintah pertama hanya membuat `.env` jika belum ada, jadi konfigurasi lokal yang sudah dibuat tidak tertimpa:
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 composer install
 php artisan key:generate
 php artisan jwt:secret
