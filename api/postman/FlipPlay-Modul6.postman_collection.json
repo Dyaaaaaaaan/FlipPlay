@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "FlipPlay - Modul 6 Demo",
+    "description": "Demo auth JWT, role user/creator, Creator Studio, upload cover, dan katalog publik. Login request menyimpan token otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "userEmail", "value": "diandra@flipplay.test" },
+    { "key": "userPassword", "value": "password" },
+    { "key": "userToken", "value": "" },
+    { "key": "creatorEmail", "value": "creator@flipplay.test" },
+    { "key": "creatorPassword", "value": "password" },
+    { "key": "creatorToken", "value": "" },
+    { "key": "adminEmail", "value": "admin@flipplay.test" },
+    { "key": "adminPassword", "value": "password" },
+    { "key": "adminToken", "value": "" },
+    { "key": "mediaId", "value": "17" },
+    { "key": "mediaTitle", "value": "FlipPlay M5 Demo" }
+  ],
+  "item": [
+    {
+      "name": "01 - User (Auth)",
+      "item": [
+        {
+          "name": "Register User (POST)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dian\",\n  \"email\": \"new-user@example.test\",\n  \"password\": \"ChangeMe123!\",\n  \"password_confirmation\": \"ChangeMe123!\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login User (POST; saves userToken)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('userToken', pm.response.json().access_token);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"password\": \"{{userPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }
+        },
+        {
+          "name": "Profil User (GET)",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/auth/me" }
+        },
+        {
+          "name": "Logout User (POST)",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "02 - Creator Studio",
+      "item": [
+        {
+          "name": "Login Creator (POST; saves creatorToken)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('creatorToken', pm.response.json().access_token);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }
+        },
+        { "name": "Lihat media saya (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/creator/media" } },
+        {
+          "name": "Tambah media JSON (POST)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('mediaId', String(pm.response.json().data.id));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"title\": \"{{mediaTitle}}\",\n  \"type\": \"manga\",\n  \"year\": 2024,\n  \"genres\": [\"Action\", \"Drama\"],\n  \"rating\": 8.5,\n  \"units\": 12\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/creator/media" }
+        },
+        {
+          "name": "Tambah media dengan gambar (POST; pilih file lokal)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('mediaId', String(pm.response.json().data.id));"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "body": { "mode": "formdata", "formdata": [{ "key": "title", "value": "{{mediaTitle}} Cover", "type": "text" }, { "key": "type", "value": "manga", "type": "text" }, { "key": "year", "value": "2024", "type": "text" }, { "key": "genres[0]", "value": "Action", "type": "text" }, { "key": "genres[1]", "value": "Drama", "type": "text" }, { "key": "rating", "value": "8.5", "type": "text" }, { "key": "units", "value": "12", "type": "text" }, { "key": "file", "type": "file" }] }, "url": "{{baseUrl}}/api/creator/media" }
+        },
+        { "name": "Detail media (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/creator/media/{{mediaId}}" } },
+        { "name": "Edit media (PUT)", "request": { "method": "PUT", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"title\": \"{{mediaTitle}} Updated\",\n  \"type\": \"manga\",\n  \"year\": 2024,\n  \"genres\": [\"Action\", \"Drama\"],\n  \"rating\": 9,\n  \"units\": 12\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/creator/media/{{mediaId}}" } },
+        { "name": "Hapus media (DELETE; destructive)", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{creatorToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/creator/media/{{mediaId}}" } }
+      ]
+    },
+    {
+      "name": "03 - Admin (global delete; destructive)",
+      "item": [
+        {
+          "name": "Login Admin (POST; saves adminToken)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('adminToken', pm.response.json().access_token);"] } }],
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }
+        },
+        { "name": "Ringkasan katalog (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/admin/catalog" } },
+        { "name": "Hapus seluruh katalog (DELETE; destructive)", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{baseUrl}}/api/admin/catalog" } }
+      ]
+    },
+    {
+      "name": "04 - Public",
+      "item": [
+        { "name": "Daftar media publik (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/media" } },
+        { "name": "Detail media publik (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/media/{{mediaId}}" } },
+        { "name": "Daftar user publik (GET)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/api/users" } }
+      ]
+    }
+  ]
+}

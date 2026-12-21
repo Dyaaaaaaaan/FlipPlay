@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay | Katalog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="output.css" rel="stylesheet">
+  <script src="api-client.js" defer></script>
+  <script src="site-nav.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <style>
+    .menu-toggle { display:block; background:white; color:#1f2937; padding:.5rem .75rem; border-radius:.5rem; cursor:pointer; }
+    .navbar-content { flex-wrap:wrap; }
+    .nav-menu { display:none; flex-direction:column; align-items:flex-start; gap:1rem; width:100%; padding-top:1rem; }
+    .nav-menu.active { display:flex; }
+    @media (min-width:768px) { .nav-menu { flex-direction:row; align-items:center; gap:1.5rem; } }
+
+    .search-input { width:100%; max-width:28rem; padding:.75rem 1rem; border:1px solid #d1d5db; border-radius:.5rem; background:white; font:inherit; }
+    .search-input:focus-visible, .tab-btn:focus-visible, .retry-btn:focus-visible { outline:3px solid #4b5563; outline-offset:2px; }
+    .tab-list { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+    .tab-btn { padding:.5rem 1rem; border:1px solid #4b5563; border-radius:999px; background:white; color:#4b5563; font:inherit; font-weight:500; cursor:pointer; }
+    .tab-btn[aria-pressed="true"] { background:#4b5563; color:white; }
+
+    .state-box { text-align:center; padding:2.5rem 1rem; color:#4b5563; }
+    .state-box.error { color:#b91c1c; }
+
+    .media-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+    @media (min-width:640px) { .media-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1024px) { .media-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; } }
+    .media-card { background:white; border:1px solid #e5e7eb; border-radius:1rem; overflow:hidden; display:flex; flex-direction:column; }
+    .media-card img { width:100%; aspect-ratio:2/3; object-fit:cover; background:#e5e7eb; }
+    .media-body { padding:.85rem; display:flex; flex-direction:column; gap:.4rem; }
+    .media-title { font-weight:600; color:#1f2937; line-height:1.35; }
+    .media-meta { font-size:.8rem; color:#6b7280; }
+    .genre-list { display:flex; flex-wrap:wrap; gap:.3rem; }
+    .genre-chip { font-size:.7rem; background:#f3f4f6; color:#4b5563; padding:.15rem .5rem; border-radius:999px; }
+    .collection-action { margin-top:.45rem; padding:.4rem .65rem; border:1px solid #4b5563; border-radius:.5rem; background:#fff; color:#374151; font:inherit; font-size:.75rem; font-weight:600; cursor:pointer; }
+    .collection-action:hover { background:#f3f4f6; }
+    .collection-action:disabled { opacity:.6; cursor:wait; }
+    .session-nav { display:flex; align-items:center; gap:1rem; }
+    .session-nav a { color:inherit; }
+    .session-nav button { border:0; border-radius:.5rem; padding:.5rem .75rem; cursor:pointer; }
+  </style>
+</head>
+<body class="bg-background font-[Poppins] text-dark">
+  <header class="bg-primary text-white p-4 shadow">
+    <nav class="max-w-6xl mx-auto">
+      <div class="navbar-content flex justify-between items-center">
+        <a href="index.html" class="text-xl font-bold">FlipPlay</a>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="navMenu">☰ Menu</button>
+        <div id="navMenu" class="nav-menu">
+          <a href="index.html" class="hover:text-pink-200">Home</a>
+          <a href="vibe.html" class="hover:text-pink-200">Anime List</a>
+          <a href="catalog.html" class="hover:text-pink-200" aria-current="page">Katalog</a>
+          <a href="index.html#contact" class="hover:text-pink-200">Contact</a>
+          <span id="sessionNav" class="session-nav"><a href="auth.html">Masuk / Daftar</a></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-8 md:p-16">
+    <section>
+      <h1 class="text-3xl md:text-4xl font-bold text-primary">Katalog FlipPlay</h1>
+      <p class="text-gray-600 mt-3">Data katalog dimuat dari API FlipPlay. Masuk sebagai creator untuk menambahkan media di Creator Studio.</p>
+      <p id="catalogError" class="text-red-700 text-sm mt-3" role="alert"></p>
+    </section>
+
+    <section class="mt-8" aria-label="Pencarian dan koleksi">
+      <label for="searchInput" class="font-medium">Cari judul</label>
+      <div class="mt-2">
+        <input id="searchInput" type="search" class="search-input" placeholder="Ketik judul media" autocomplete="off">
+      </div>
+      <label for="typeFilter" class="font-medium block mt-4">Kategori</label>
+      <select id="typeFilter" class="search-input mt-2" aria-label="Filter kategori">
+        <option value="">Semua kategori</option>
+        <option value="anime">Anime</option>
+        <option value="drama">Drama</option>
+        <option value="manga">Manga</option>
+        <option value="light_novel">Light Novel</option>
+      </select>
+      <div class="tab-list" role="group" aria-label="Tampilan">
+        <button type="button" class="tab-btn" data-view="all" aria-pressed="true">Semua media</button>
+        <button type="button" class="tab-btn" data-view="collection" aria-pressed="false">Koleksi saya</button>
+      </div>
+    </section>
+
+    <p id="resultInfo" class="text-gray-600 text-sm mt-6" role="status" aria-live="polite"></p>
+    <div id="stateBox"></div>
+    <section id="mediaGrid" class="media-grid" aria-label="Daftar media"></section>
+  </main>
+
+  <footer class="bg-dark text-white text-center p-8">
+    <h2 class="font-bold text-lg">FlipPlay</h2>
+    <p class="text-gray-400 text-sm mt-2">Katalog lokal dari backend PHP.</p>
+  </footer>
+</body>
+</html>

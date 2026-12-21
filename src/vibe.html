@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay | Anime List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="output.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+  <script src="vibe.js" defer></script>
+  <style>
+
+
+
+
+    /* Navbar (sama dengan halaman lain) */
+    .menu-toggle { display:block; background:white; color:#1f2937; padding:.5rem .75rem; border-radius:.5rem; cursor:pointer; }
+    .navbar-content { flex-wrap:wrap; }
+    .nav-menu { display:none; flex-direction:column; align-items:flex-start; gap:1rem; width:100%; padding-top:1rem; }
+    .nav-menu.active { display:flex; }
+    @media (min-width:768px) { .nav-menu { flex-direction:row; align-items:center; gap:1.5rem; } }
+
+
+
+
+    /* Kontrol: search + tombol Aura */
+    .search-input { width:100%; max-width:28rem; padding:.75rem 1rem; border:1px solid #d1d5db; border-radius:.5rem; background:white; font:inherit; }
+    .search-input:focus-visible, .aura-btn:focus-visible, .retry-btn:focus-visible { outline:3px solid #4b5563; outline-offset:2px; }
+    .aura-list { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+    .aura-btn { padding:.5rem 1rem; border:1px solid #4b5563; border-radius:999px; background:white; color:#4b5563; font:inherit; font-weight:500; cursor:pointer; }
+    .aura-btn:hover { background:#f3f4f6; }
+    .aura-btn[aria-pressed="true"] { background:#4b5563; color:white; }
+
+
+
+
+
+
+    /* Status: loading / error / kosong */
+    .state-box { text-align:center; padding:2.5rem 1rem; color:#4b5563; }
+    .state-box.error { color:#b91c1c; }
+    .spinner { width:2.5rem; height:2.5rem; margin:0 auto 1rem; border:4px solid #e5e7eb; border-top-color:#4b5563; border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @media (prefers-reduced-motion:reduce) { .spinner { animation:none; } }
+    .retry-btn { margin-top:1rem; background:#4b5563; color:white; padding:.65rem 1.25rem; border-radius:.5rem; font:inherit; cursor:pointer; }
+    .retry-btn:hover { background:#374151; }
+
+
+
+
+
+    /* Grid card */
+    .anime-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+    @media (min-width:640px) { .anime-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (min-width:1024px) { .anime-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; } }
+    .anime-card { background:white; border:1px solid #e5e7eb; border-radius:1rem; overflow:hidden; display:flex; flex-direction:column; }
+    .anime-card img { width:100%; aspect-ratio:2/3; object-fit:cover; background:#e5e7eb; }
+    .anime-body { padding:.85rem; display:flex; flex-direction:column; gap:.4rem; }
+    .anime-title { font-weight:600; color:#1f2937; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .anime-meta { font-size:.8rem; color:#6b7280; }
+    .genre-list { display:flex; flex-wrap:wrap; gap:.3rem; }
+    .genre-chip { font-size:.7rem; background:#f3f4f6; color:#4b5563; padding:.15rem .5rem; border-radius:999px; }
+  </style>
+</head>
+<body class="bg-background font-[Poppins] text-dark">
+  <header class="bg-primary text-white p-4 shadow">
+    <nav class="max-w-6xl mx-auto">
+      <div class="navbar-content flex justify-between items-center">
+        <a href="index.html" class="text-xl font-bold">FlipPlay</a>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="navMenu">☰ Menu</button>
+        <div id="navMenu" class="nav-menu">
+          <a href="index.html" class="hover:text-pink-200">Home</a>
+          <a href="vibe.html" class="hover:text-pink-200" aria-current="page">Anime List</a>
+          <a href="catalog.html" class="hover:text-pink-200">Katalog</a>
+          <a href="index.html#contact" class="hover:text-pink-200">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+
+  <main class="max-w-6xl mx-auto p-8 md:p-16">
+    <section>
+      <h1 class="text-3xl md:text-4xl font-bold text-primary">Anime List</h1>
+      <p class="text-gray-600 mt-3">Choose the mood you want, then find the anime that fits.</p>
+    </section>
+
+    <section class="mt-8" aria-label="Pencarian dan filter">
+      <label for="searchInput" class="font-medium">Search for Anime titles</label>
+      <div class="mt-2">
+        <input id="searchInput" type="search" class="search-input" placeholder="Search for an anime" autocomplete="off" disabled>
+      </div>
+      <div id="auraList" class="aura-list" role="group" aria-label="Aura"></div>
+    </section>
+
+    <p id="resultInfo" class="text-gray-600 text-sm mt-6" role="status" aria-live="polite"></p>
+    <div id="stateBox"></div>
+    <section id="animeGrid" class="anime-grid" aria-label="Anime List"></section>
+  </main>
+
+  <footer class="bg-dark text-white text-center p-8">
+    <h2 class="font-bold text-lg">FlipPlay</h2>
+    <p class="text-gray-400 text-sm mt-2">Data dari AniList API.</p>
+  </footer>
+</body>
+</html>

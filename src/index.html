@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay | Discover Your Next Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="output.css" rel="stylesheet">
+  <script src="api-client.js" defer></script>
+  <script src="site-nav.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="script.js" defer></script>
+  <style>
+    .menu-toggle { display:block; background:white; color:#1f2937; padding:.5rem .75rem; border-radius:.5rem; cursor:pointer; }
+    .navbar-content { flex-wrap:wrap; }
+    .nav-menu { display:none; flex-direction:column; align-items:flex-start; gap:1rem; width:100%; padding-top:1rem; }
+    .nav-menu.active { display:flex; }
+    .session-nav { display:flex; align-items:center; gap:1rem; }
+    .session-nav button { border:0; border-radius:.5rem; padding:.5rem .75rem; cursor:pointer; }
+    @media (min-width:768px) { .nav-menu { flex-direction:row; align-items:center; gap:1.5rem; } }
+  </style>
+</head>
+<body class="bg-background font-[Poppins] text-dark">
+  <header class="bg-primary text-white p-4 shadow">
+    <nav class="max-w-6xl mx-auto">
+      <div class="navbar-content flex justify-between items-center">
+        <a href="index.html" class="text-xl font-bold">FlipPlay</a>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="navMenu">☰ Menu</button>
+        <div id="navMenu" class="nav-menu">
+          <a href="index.html" class="hover:text-pink-200">Home</a>
+          <a href="catalog.html" class="hover:text-pink-200">Katalog</a>
+          <a href="#content" class="hover:text-pink-200">Content</a>
+          <a href="#contact" class="hover:text-pink-200">Contact</a>
+          <a href="vibe.html" class="hover:text-pink-200">Anime List</a>
+          <span id="sessionNav" class="session-nav"><a href="auth.html" class="hover:text-pink-200">Masuk / Daftar</a></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-background p-8 md:p-16">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
+        <div class="md:w-1/2">
+          <p class="text-primary font-bold tracking-widest">HELLO, STORY SEEKER!</p>
+          <h1 class="text-4xl md:text-6xl font-bold text-primary mt-3">Welcome to FlipPlay</h1>
+          <p class="mt-5 text-gray-600 leading-relaxed max-w-lg">
+            Enjoy anime, dramas, manga, and light novels all in one place.
+            Find your favorite stories and discover something new.
+          </p>
+          <div class="flex flex-wrap gap-4 mt-7">
+            <a href="vibe.html" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-gray-700 shadow">Explore</a>
+            <a href="#contact" class="border border-primary text-primary px-6 py-3 rounded-lg hover:bg-pink-100">Contact Us</a>
+          </div>
+        </div>
+        <div class="md:w-1/2">
+          <div class="bg-white p-3 rounded-2xl shadow-lg">
+            <img src="img/welcome.jpg" alt="Welcome to FlipPlay" class="w-full rounded-xl">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-8 md:p-16 bg-gray-100" aria-labelledby="latestTitle">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap justify-between items-end gap-4">
+          <div>
+            <p class="text-primary font-bold tracking-widest">DARI CREATOR FLIPPLAY</p>
+            <h2 id="latestTitle" class="text-3xl md:text-4xl font-bold text-primary mt-2">Konten terbaru</h2>
+          </div>
+          <a href="catalog.html" class="text-primary font-bold">Lihat katalog →</a>
+        </div>
+        <p id="homeMediaState" class="text-gray-600 mt-5" role="status" aria-live="polite">Memuat konten terbaru...</p>
+        <div id="homeMediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5"></div>
+      </div>
+    </section>
+
+    <section id="content" class="p-8 md:p-16 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center">
+          <p class="text-primary font-bold tracking-widest">EXPLORE</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary mt-2">FlipPlay Content</h2>
+          <p class="text-gray-600 mt-3">Choose your favorite entertainment.</p>
+          <a href="catalog.html" class="inline-block mt-4 bg-primary text-white px-5 py-2 rounded-lg">Buka katalog FlipPlay →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+          <article class="bg-background rounded-2xl overflow-hidden shadow hover:shadow-xl">
+            <img src="img/anime.jpg" alt="Anime" class="w-full h-56 object-cover">
+            <div class="p-6">
+              <p class="text-sm text-primary font-bold">CATEGORY</p>
+              <h3 class="font-bold text-primary text-2xl mt-1">Anime</h3>
+              <p class="mt-3 text-gray-600">Explore anime with different genres and exciting stories.</p>
+              <a href="catalog.html?type=anime" class="text-primary font-bold inline-block mt-4 hover:text-gray-700">Lihat Anime di Katalog →</a>
+            </div>
+          </article>
+          <article class="bg-background rounded-2xl overflow-hidden shadow hover:shadow-xl">
+            <img src="img/drama.jpg" alt="Drama" class="w-full h-56 object-cover">
+            <div class="p-6">
+              <p class="text-sm text-primary font-bold">CATEGORY</p>
+              <h3 class="font-bold text-primary text-2xl mt-1">Drama</h3>
+              <p class="mt-3 text-gray-600">Discover interesting dramas and memorable stories.</p>
+              <a href="catalog.html?type=drama" class="text-primary font-bold inline-block mt-4 hover:text-gray-700">Lihat Drama di Katalog →</a>
+            </div>
+          </article>
+          <article class="bg-background rounded-2xl overflow-hidden shadow hover:shadow-xl">
+            <img src="img/manga.jpg" alt="Manga" class="w-full h-56 object-cover">
+            <div class="p-6">
+              <p class="text-sm text-primary font-bold">CATEGORY</p>
+              <h3 class="font-bold text-primary text-2xl mt-1">Manga</h3>
+              <p class="mt-3 text-gray-600">Read manga with interesting characters and stories.</p>
+              <a href="catalog.html?type=manga" class="text-primary font-bold inline-block mt-4 hover:text-gray-700">Lihat Manga di Katalog →</a>
+            </div>
+          </article>
+          <article class="bg-background rounded-2xl overflow-hidden shadow hover:shadow-xl">
+            <img src="img/novel.jpg" alt="Light Novel" class="w-full h-56 object-cover">
+            <div class="p-6">
+              <p class="text-sm text-primary font-bold">CATEGORY</p>
+              <h3 class="font-bold text-primary text-2xl mt-1">Light Novel</h3>
+              <p class="mt-3 text-gray-600">Enjoy light novels from various genres and worlds.</p>
+              <a href="catalog.html?type=light_novel" class="text-primary font-bold inline-block mt-4 hover:text-gray-700">Lihat Light Novel di Katalog →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="p-8 md:p-16 bg-gray-100">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-1/2">
+            <p class="text-primary font-bold tracking-widest">GET IN TOUCH</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary mt-2">Contact Us</h2>
+            <p class="mt-4 text-gray-600 leading-relaxed">Have a question, suggestion, or feedback? Feel free to contact us through the form.</p>
+          </div>
+          <form id="contactForm" class="bg-white p-7 w-full md:w-1/2 rounded-2xl shadow-lg" novalidate>
+            <label for="name" class="font-medium">Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" class="border p-3 w-full mt-2 mb-4 rounded-lg">
+            <label for="email" class="font-medium">Email</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" class="border p-3 w-full mt-2 mb-4 rounded-lg">
+            <label for="message" class="font-medium">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Enter your message" class="border p-3 w-full mt-2 mb-4 rounded-lg text-left"></textarea>
+            <p id="formMessage" class="text-sm mb-4" role="status" aria-live="polite"></p>
+            <button type="submit" class="bg-primary text-white p-3 w-full rounded-lg hover:bg-gray-700 shadow">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white text-center p-8">
+    <h3 class="font-bold text-lg">FlipPlay</h3>
+    <p class="text-gray-400 text-sm mt-2">This web is made with love :3</p>
+    <p class="text-gray-500 text-sm mt-4">© 2026 FlipPlay.</p>
+  </footer>
+</body>
+</html>

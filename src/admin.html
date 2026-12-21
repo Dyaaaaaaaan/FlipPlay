@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | FlipPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="output.css" rel="stylesheet">
+  <script src="api-client.js" defer></script>
+  <script src="admin.js" defer></script>
+  <style>
+    .admin-wrap{max-width:52rem;margin:3rem auto;padding:0 1rem}.admin-panel{background:white;border:1px solid #e5e7eb;border-radius:1rem;padding:2rem;box-shadow:0 12px 30px #1f29371a}.admin-button{border:0;border-radius:.5rem;background:#b91c1c;color:white;font:inherit;font-weight:600;padding:.8rem 1rem;cursor:pointer}.admin-button:disabled{opacity:.55;cursor:not-allowed}.admin-confirm{width:100%;font:inherit;border:1px solid #d1d5db;border-radius:.5rem;padding:.75rem;margin:.5rem 0 1rem}.admin-message{min-height:1.5rem;color:#4b5563}.admin-message.error{color:#b91c1c}.admin-nav{display:flex;align-items:center;gap:1rem}
+  </style>
+</head>
+<body class="bg-background font-[Poppins] text-dark">
+  <header class="bg-primary text-white p-4 shadow"><nav class="max-w-6xl mx-auto flex justify-between items-center"><a href="index.html" class="text-xl font-bold">FlipPlay</a><div class="admin-nav"><a href="catalog.html">Katalog</a><span id="adminIdentity">Memuat sesi...</span><button id="logoutButton" class="px-3 py-2 rounded bg-white text-dark" type="button">Keluar</button></div></nav></header>
+  <main class="admin-wrap">
+    <section class="admin-panel">
+      <p class="text-primary font-bold tracking-widest">ADMIN</p>
+      <h1 class="text-3xl font-bold text-primary mt-2">Kelola katalog</h1>
+      <p class="text-gray-600 mt-3">Aksi ini menghapus semua media katalog, data koleksi yang terkait, dan file sampul yang diunggah. Akun pengguna tetap ada.</p>
+      <p id="catalogSummary" class="text-primary font-semibold mt-6">Memuat jumlah konten...</p>
+      <label for="confirmText" class="block mt-7">Untuk mengaktifkan tombol, ketik <strong>HAPUS SEMUA</strong>.</label>
+      <input id="confirmText" class="admin-confirm" autocomplete="off" placeholder="HAPUS SEMUA">
+      <p id="adminMessage" class="admin-message" role="status" aria-live="polite"></p>
+      <button id="deleteAllButton" class="admin-button" type="button" disabled>Hapus seluruh katalog</button>
+    </section>
+  </main>
+</body>
+</html>
