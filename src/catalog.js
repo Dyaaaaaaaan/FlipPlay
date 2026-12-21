@@ -53,7 +53,7 @@ function renderCards(items) {
     const cover = item.file_url || COVERS[item.type] || "img/welcome.jpg";
     const typeName = item.type === "light_novel" ? "Light Novel" : item.type;
     return `<article class="media-card">
-      <img src="${escapeHTML(cover)}" alt="Sampul ${escapeHTML(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVERS[item.type] || "img/welcome.jpg"}'">
+      <img src="${escapeHTML(cover)}" alt="Cover for ${escapeHTML(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='${COVERS[item.type] || "img/welcome.jpg"}'">
       <div class="media-body"><h2 class="media-title">${escapeHTML(item.title)}</h2>
       <p class="media-meta">${escapeHTML(typeName)} &bull; ${item.year} &bull; ★ ${Number(item.rating || 0).toFixed(1)}</p>
       <p class="media-meta">${Number(item.units || 0)} episodes / chapters</p><div class="genre-list">${genres}</div>

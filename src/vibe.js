@@ -120,7 +120,7 @@ function renderGrid() {
 
   stateBox.innerHTML =
     visible.length === 0
-      ? `<div class="state-box">No matching anime found. Try another search term atau pilih Aura "All".</div>`
+      ? `<div class="state-box">No matching anime found. Try another search term or select the "All" Aura.</div>`
       : "";
 }
 

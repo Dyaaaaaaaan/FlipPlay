@@ -56,7 +56,7 @@
     const payload = response.status === 204 ? null : await response.json().catch(() => null);
     if (!response.ok) {
       if (response.status === 401) clearSession();
-      throw new Error(errorMessage(payload, `Request gagal (${response.status}).`));
+      throw new Error(errorMessage(payload, `Request failed (${response.status}).`));
     }
     return payload;
   }

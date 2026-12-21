@@ -30,12 +30,12 @@ async function loadLatestMedia() {
     homeMediaGrid.innerHTML = latest.map((item) => {
       const cover = item.file_url || ({ anime: "img/anime.jpg", drama: "img/drama.jpg", manga: "img/manga.jpg", light_novel: "img/novel.jpg" }[item.type] || "img/welcome.jpg");
       return `<a href="catalog.html" class="block bg-white rounded-xl overflow-hidden shadow hover:shadow-lg">
-        <img src="${escapeHomeHTML(cover)}" alt="Sampul ${escapeHomeHTML(item.title)}" class="w-full h-64 object-cover" loading="lazy">
+        <img src="${escapeHomeHTML(cover)}" alt="Cover for ${escapeHomeHTML(item.title)}" class="w-full h-64 object-cover" loading="lazy">
         <div class="p-4"><p class="text-xs text-primary font-bold uppercase">${escapeHomeHTML(item.type.replace("_", " "))}</p><h3 class="font-bold text-primary mt-1">${escapeHomeHTML(item.title)}</h3><p class="text-gray-600 text-sm mt-1">${item.year} · ★ ${Number(item.rating || 0).toFixed(1)}</p></div>
       </a>`;
     }).join("");
   } catch (error) {
-    homeMediaState.textContent = `Catalog belum tersedia: ${error.message}`;
+    homeMediaState.textContent = `Catalog unavailable: ${error.message}`;
   }
 }
 
