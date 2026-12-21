@@ -4,7 +4,10 @@
   const storedBase = localStorage.getItem("flipplay_api_base");
   const queryBase = new URLSearchParams(window.location.search).get("api");
   const configuredBase = window.FLIPPLAY_API_BASE || queryBase || storedBase;
-  const baseUrl = (configuredBase || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+  const defaultBase = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:8000/api"
+    : "https://divine-vision-production-c52827eb.up.railway.app/api";
+  const baseUrl = (configuredBase || defaultBase).replace(/\/+$/, "");
   const tokenKey = "flipplay_access_token";
   const userKey = "flipplay_user";
 
