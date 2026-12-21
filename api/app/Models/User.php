@@ -39,6 +39,7 @@ class User extends Authenticatable implements JWTSubject
     public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class, 'media_user')
+            ->withPivot('status')
             ->withTimestamps();
             
     }

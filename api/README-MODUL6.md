@@ -67,6 +67,7 @@ Semua endpoint mengembalikan JSON. Endpoint bertanda **Bearer** membutuhkan `Aut
 | GET | `/api/users` | Publik | Daftar user |
 | GET | `/api/users/{id}/collection` | Publik | Koleksi user |
 | POST | `/api/users/{id}/collection` | Bearer pemilik akun | Tambahkan `media_id` ke koleksi |
+| PATCH | `/api/users/{id}/collection/{media}` | Bearer pemilik akun | Ubah status koleksi (`want`, `watching`, `completed`) |
 | DELETE | `/api/users/{id}/collection/{media}` | Bearer pemilik akun | Hapus media dari koleksi |
 | GET | `/api/creator/media` | Bearer creator | Daftar konten creator aktif |
 | POST | `/api/creator/media` | Bearer creator | Buat konten; JSON atau `multipart/form-data` |

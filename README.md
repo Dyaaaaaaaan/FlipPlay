@@ -73,6 +73,7 @@ Pendaftaran publik hanya membuat akun dengan role `user`.
 
 - Katalog publik dengan pencarian, filter kategori, dan cover dari URL API.
 - User dapat menambahkan atau menghapus media dari koleksi pribadinya.
+- User dapat memberi status koleksi: ingin ditonton, sedang diikuti, atau selesai.
 - Creator dapat membuat, mengedit, dan menghapus kontennya, serta mengunggah cover JPG, PNG, atau WEBP hingga 2 MB.
 - Konten terbaru yang dibuat creator tampil di beranda.
 - Admin dapat menghapus semua media katalog, relasi koleksi, dan cover tersimpan. Aksi ini memerlukan frasa konfirmasi `HAPUS SEMUA` dan dialog browser.

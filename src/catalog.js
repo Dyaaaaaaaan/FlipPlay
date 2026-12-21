@@ -8,6 +8,7 @@ const mediaGrid = document.querySelector("#mediaGrid");
 const catalogError = document.querySelector("#catalogError");
 const typeFilter = document.querySelector("#typeFilter");
 const tabButtons = document.querySelectorAll(".tab-btn");
+const collectionStatuses = { want: "Ingin ditonton", watching: "Sedang diikuti", completed: "Selesai" };
 let currentView = "all";
 let currentType = new URLSearchParams(window.location.search).get("type") || "";
 let debounceTimer = null;
@@ -56,6 +57,7 @@ function renderCards(items) {
       <div class="media-body"><h2 class="media-title">${escapeHTML(item.title)}</h2>
       <p class="media-meta">${escapeHTML(typeName)} &bull; ${item.year} &bull; ★ ${Number(item.rating || 0).toFixed(1)}</p>
       <p class="media-meta">${Number(item.units || 0)} episode / chapter</p><div class="genre-list">${genres}</div>
+      ${currentView === "collection" ? `<label class="collection-status-label" for="status-${item.id}">Status</label><select id="status-${item.id}" class="collection-status" data-collection-status="${item.id}" data-previous-status="${item.collection_status || "want"}">${Object.entries(collectionStatuses).map(([value, label]) => `<option value="${value}" ${item.collection_status === value || (!item.collection_status && value === "want") ? "selected" : ""}>${label}</option>`).join("")}</select>` : ""}
       ${activeUser ? `<button type="button" class="collection-action" data-collection-id="${item.id}" aria-pressed="${collectionIds.has(Number(item.id))}">${collectionIds.has(Number(item.id)) ? "Hapus dari koleksi" : "+ Tambah ke koleksi"}</button>` : '<a class="collection-action inline-block" href="auth.html">Masuk untuk menyimpan</a>'}</div>
     </article>`;
   }).join("");
@@ -116,6 +118,26 @@ mediaGrid.addEventListener("click", async (event) => {
     catalogError.textContent = error.message;
     button.disabled = false;
     button.textContent = isCollected ? "Hapus dari koleksi" : "+ Tambah ke koleksi";
+  }
+});
+
+mediaGrid.addEventListener("change", async (event) => {
+  const select = event.target.closest("[data-collection-status]");
+  if (!select || !activeUser) return;
+  const previousStatus = select.dataset.previousStatus || "want";
+  select.disabled = true;
+  try {
+    await window.FlipPlay.request(`/users/${activeUser.id}/collection/${select.dataset.collectionStatus}`, {
+      method: "PATCH",
+      body: { status: select.value },
+    });
+    select.dataset.previousStatus = select.value;
+    catalogError.textContent = "Status koleksi berhasil diperbarui.";
+  } catch (error) {
+    select.value = previousStatus;
+    catalogError.textContent = error.message;
+  } finally {
+    select.disabled = false;
   }
 });
 

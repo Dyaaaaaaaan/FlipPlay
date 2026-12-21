@@ -21,6 +21,7 @@ class MediaResource extends JsonResource
             'creator_id'  => $this->created_by,
             'file_path'   => $this->file_path,
             'file_url'    => $this->file_path ? url('storage/' . ltrim($this->file_path, '/')) : null,
+            'collection_status' => $this->whenPivotLoaded('media_user', fn () => $this->pivot->status),
             // Hanya muncul jika relasi sudah di-load (eager loading)
             'users'       => UserResource::collection($this->whenLoaded('users')),
             'users_count' => $this->whenCounted('users'),

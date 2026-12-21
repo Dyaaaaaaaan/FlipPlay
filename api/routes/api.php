@@ -27,6 +27,7 @@ Route::get('/users/{user}/collection', [UserController::class, 'collection']);
 Route::middleware('auth:api')->group(function () {
     Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
     Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+    Route::patch('/users/{user}/collection/{media}', [UserController::class, 'updateCollectionStatus']);
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::get('me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
