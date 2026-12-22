@@ -31,15 +31,9 @@ Buka `http://localhost:5500`. API base URL dikonfigurasi terpusat di `src/api-cl
 
 ## Akun demo
 
-Seeder menyediakan akun berikut, keduanya memakai password `password`:
+Seeder membuat data contoh dan akun lokal untuk role `user`, `creator`, dan `admin`. Kredensial seed tidak dicantumkan di dokumentasi publik. Pendaftaran publik selalu membuat akun dengan role `user`; role creator dan admin hanya diberikan melalui seeder atau perubahan di backend.
 
-| Role | Email |
-|---|---|
-| user | `diandra@flipplay.test` |
-| creator | `creator@flipplay.test` |
-| admin | `admin@flipplay.test` |
-
-Ketiga akun demo memakai password `password`. Register publik selalu membuat akun dengan role `user`. Role creator dan admin hanya diberikan melalui seeder atau perubahan admin di backend.
+Jangan jalankan seeder demo di production. Jika akun demo pernah dibuat di environment publik, ganti atau hapus kredensialnya sebelum membagikan URL aplikasi.
 
 ## Alur demo
 
@@ -50,7 +44,7 @@ Ketiga akun demo memakai password `password`. Register publik selalu membuat aku
 5. Tambahkan konten dan pilih gambar cover; konten tersimpan ke API dan muncul di katalog.
 6. Edit atau hapus konten yang dibuat akun creator tersebut.
 7. Logout mengirim `POST /api/auth/logout`, menghapus token di browser, dan request protected selanjutnya ditolak API.
-8. Admin dapat melihat ringkasan katalog dan menghapus seluruh media, relasi koleksi, serta cover tersimpan setelah mengetik `HAPUS SEMUA` dan mengonfirmasi dialog.
+8. Admin dapat melihat ringkasan katalog dan menghapus seluruh media, relasi koleksi, serta cover tersimpan setelah mengetik `DELETE ALL` dan mengonfirmasi dialog.
 
 ## Daftar endpoint
 

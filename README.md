@@ -1,92 +1,81 @@
 # FlipPlay
 
-FlipPlay adalah demo katalog anime, drama, manga, dan light novel. Project ini melanjutkan Modul 5 dengan menghubungkan frontend ke API Laravel memakai JWT, role, koleksi user, Creator Studio, upload cover, serta dashboard admin.
+**Discover your next story.** FlipPlay is a media catalog for anime, dramas, manga, and light novels. It pairs a responsive static frontend with a Laravel API, JWT authentication, and role-based tools for users, creators, and admins.
 
-## Teknologi
+[Open the live site](https://flipplay.netlify.app/) · [Browse the live API catalog](https://divine-vision-production-c52827eb.up.railway.app/api/media)
 
-- Frontend: HTML, JavaScript, Tailwind CSS
-- API: Laravel 12 dan PHP 8.2+
-- Autentikasi: JWT (`tymon/jwt-auth`)
-- Database lokal: SQLite
+## Features
 
-## Menjalankan secara lokal
+| Area | What you can do |
+| --- | --- |
+| Catalog | Browse, search, and filter titles by category. |
+| User | Save titles to a personal collection and track them as **Want to watch**, **Watching**, or **Completed**. |
+| Creator Studio | Create, edit, and delete your own titles; upload JPG, PNG, or WEBP covers up to 2 MB. |
+| Admin | Review catalog totals and delete the entire catalog, including collection links and uploaded covers. This action requires typing `DELETE ALL` and confirming in the browser. |
+| Authentication | Register and sign in with JWT. Public registration creates a `user` account; creator and admin access is assigned separately. |
 
-Pastikan PHP 8.2 atau lebih baru dan Composer tersedia. Node.js/npm hanya diperlukan jika ingin membangun ulang CSS. API dan frontend dijalankan pada dua terminal terpisah.
+## Tech stack
 
-### 1. Jalankan API
+- **Frontend:** HTML, JavaScript, and Tailwind CSS
+- **Backend:** Laravel 12, PHP 8.3+, and `tymon/jwt-auth`
+- **Local database:** SQLite by default; Laravel also supports other configured databases
+- **API testing:** Postman collection
 
-Di PowerShell, dari folder project:
+## Run locally
+
+Install PHP 8.3 or newer and Composer. Open two PowerShell terminals from the repository root.
+
+### 1. Start the API
+
+In the first terminal:
 
 ```powershell
 cd api
-```
-
-Jalankan setup awal berikut satu kali. Perintah pertama hanya membuat `.env` jika belum ada, jadi konfigurasi lokal yang sudah dibuat tidak tertimpa:
-
-```powershell
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 composer install
 php artisan key:generate
 php artisan jwt:secret
-```
-
-Lalu siapkan database dan jalankan API:
-
-```powershell
+if (!(Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File | Out-Null }
 php artisan migrate --seed
 php artisan storage:link
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Jika `storage:link` memberi tahu bahwa link sudah ada, lanjutkan saja. Jangan gunakan `migrate:fresh` pada database yang berisi data.
+The API is available at `http://127.0.0.1:8000/api`. If Laravel reports that the storage link already exists, continue. Avoid `migrate:fresh` on a database that contains data.
 
-### 2. Jalankan frontend
+### 2. Start the frontend
 
-Buka terminal kedua dari folder project:
+In the second terminal:
 
 ```powershell
 cd src
 php -S localhost:5500
 ```
 
-Buka [http://localhost:5500](http://localhost:5500). Biarkan kedua server tetap berjalan.
+Open [http://localhost:5500](http://localhost:5500). Keep both terminals running while using the local app.
 
-Frontend memakai `http://127.0.0.1:8000/api` sebagai API base URL. Pengaturan terpusat berada di [`src/api-client.js`](src/api-client.js). Origin frontend lokal diizinkan oleh konfigurasi CORS API.
+The frontend automatically uses the local API when opened on `localhost` or `127.0.0.1`. The API base URL is centralized in [`src/api-client.js`](src/api-client.js); it can also be overridden with the `?api=` query parameter or `localStorage` key `flipplay_api_base`.
 
-### Laragon dan versi PHP
+### Laragon note
 
-Gunakan PHP 8.2 atau lebih baru. Jika PowerShell masih menemukan versi PHP lama, buka Laragon Terminal atau jalankan `php.exe` versi Laragon dengan path lengkap. Pastikan `php -v` menunjukkan PHP 8.2+ sebelum menjalankan Artisan.
+Make sure the PHP executable used by PowerShell is PHP 8.3 or newer (`php -v`). If Laragon has multiple PHP versions installed, select a recent version in Laragon or call its `php.exe` by full path.
 
-## Akun demo
+## Roles
 
-Seeder membuat akun berikut dengan password `password`:
+- **User:** Browse the catalog and manage a personal collection.
+- **Creator:** Manage titles created by that account in Creator Studio.
+- **Admin:** Perform global catalog actions.
 
-| Role | Email | Akses utama |
-|---|---|---|
-| User | `diandra@flipplay.test` | Melihat katalog dan mengelola koleksi pribadi |
-| Creator | `creator@flipplay.test` | Mengelola konten miliknya di Creator Studio |
-| Admin | `admin@flipplay.test` | Melihat ringkasan dan menghapus katalog global |
+The seeder creates sample content and local demo accounts. **Do not run the demo seeder against production.** It uses shared development credentials. If demo accounts were seeded in a deployed environment, change or remove their credentials before sharing the site.
 
-Pendaftaran publik hanya membuat akun dengan role `user`.
+## API documentation
 
-## Fitur utama
+- [Module 6 guide and endpoint list](api/README-MODUL6.md)
+- [API README](api/README.md)
+- [Postman collection](api/postman/FlipPlay-Modul6.postman_collection.json)
 
-- Katalog publik dengan pencarian, filter kategori, dan cover dari URL API.
-- User dapat menambahkan atau menghapus media dari koleksi pribadinya.
-- User dapat memberi status koleksi: ingin ditonton, sedang diikuti, atau selesai.
-- Creator dapat membuat, mengedit, dan menghapus kontennya, serta mengunggah cover JPG, PNG, atau WEBP hingga 2 MB.
-- Konten terbaru yang dibuat creator tampil di beranda.
-- Admin dapat menghapus semua media katalog, relasi koleksi, dan cover tersimpan. Aksi ini memerlukan frasa konfirmasi `HAPUS SEMUA` dan dialog browser.
-- Logout mencabut token JWT aktif.
+Import the Postman collection to explore the API. Protected endpoints require a JWT bearer token; creator and admin endpoints also check the account role on the server.
 
-## Dokumentasi dan pengujian API
+## Deployment
 
-- Panduan lengkap dan daftar endpoint: [`api/README-MODUL6.md`](api/README-MODUL6.md)
-- Dokumentasi API: [`api/README.md`](api/README.md)
-- Postman Collection: [`api/postman/FlipPlay-Modul6.postman_collection.json`](api/postman/FlipPlay-Modul6.postman_collection.json)
-
-Import Postman Collection, lalu jalankan request login untuk menyimpan token. Akun demo dan `baseUrl` lokal sudah tersedia sebagai collection variables.
-
-## Catatan
-
-Deployment bersifat opsional. Untuk deployment, set `APP_URL`, `CORS_ALLOWED_ORIGINS`, API base URL frontend, dan pastikan storage publik persisten. Jangan gunakan wildcard CORS untuk API yang memakai JWT.
+The frontend is hosted on Netlify and the API on Railway. For another deployment, configure `APP_URL`, set `CORS_ALLOWED_ORIGINS` to the frontend's exact origin, and point the frontend API base URL at the deployed API. Keep the API's uploaded-cover storage persistent. Avoid wildcard CORS when using JWT authentication.
