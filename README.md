@@ -10,7 +10,7 @@
 | --- | --- |
 | Catalog | Browse, search, and filter titles by category. |
 | User | Save titles to a personal collection and track them as **Want to watch**, **Watching**, or **Completed**. |
-| Creator Studio | Create, edit, and delete your own titles; upload JPG, PNG, or WEBP covers up to 2 MB. |
+| Creator Studio | Create, edit, and delete your own titles; upload JPG, PNG, or WEBP covers up to 2 MB. Exact duplicate cover images are rejected, even if renamed. |
 | Admin | Review catalog totals and delete the entire catalog, including collection links and uploaded covers. This action requires typing `DELETE ALL` and confirming in the browser. |
 | Authentication | Register and sign in with JWT. Public registration creates a `user` account; creator and admin access is assigned separately. |
 

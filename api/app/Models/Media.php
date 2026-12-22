@@ -12,7 +12,7 @@ class Media extends Model
     // Nama tabel ditulis eksplisit agar tidak bergantung pada pluralisasi otomatis ("media")
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'year', 'genres', 'rating', 'units', 'created_by', 'file_path'];
+    protected $fillable = ['title', 'type', 'year', 'genres', 'rating', 'units', 'created_by', 'file_path', 'file_hash'];
 
     protected $casts = [
         'genres' => 'array',

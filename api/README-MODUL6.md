@@ -71,7 +71,7 @@ Semua endpoint mengembalikan JSON. Endpoint bertanda **Bearer** membutuhkan `Aut
 | GET | `/api/admin/catalog` | Bearer admin | Ringkasan jumlah media dan file cover |
 | DELETE | `/api/admin/catalog` | Bearer admin | Hapus seluruh media katalog, relasi koleksi, dan cover tersimpan |
 
-Field media: `title`, `type` (`anime`, `drama`, `manga`, `light_novel`), `year`, `genres[]`, `rating`, `units`, dan opsional `file`. Cover menerima JPG/JPEG/PNG/WEBP maksimal 2 MB. URL file publik ada di `data.file_url` setelah `php artisan storage:link`.
+Field media: `title`, `type` (`anime`, `drama`, `manga`, `light_novel`), `year`, `genres[]`, `rating`, `units`, dan opsional `file`. Cover menerima JPG/JPEG/PNG/WEBP maksimal 2 MB. Gambar cover yang sama persis ditolak meskipun nama filenya berbeda. URL file publik ada di `data.file_url` setelah `php artisan storage:link`.
 
 Penghapusan katalog global hanya bisa dilakukan oleh admin. User dan creator tidak dapat memanggil endpoint ini; tombol UI juga meminta frasa konfirmasi dan dialog sebelum mengirim permintaan DELETE.
 
